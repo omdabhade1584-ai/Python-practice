@@ -1,31 +1,35 @@
 
-def merge(intervals):
+def eraseOverlapIntervals(intervals):
 
-    # Step 1: Sort intervals
-    intervals.sort()
+    # Step 1: Sort intervals by ending value
+    intervals.sort(key=lambda x: x[1])
 
-    # Step 2: Create empty result list
-    result = []
+    # Step 2: Keep track of ending value
+    end = intervals[0][1]
 
-    # Step 3: Visit every interval
-    for interval in intervals:
+    # Step 3: Count removed intervals
+    count = 0
 
-        # If result is empty OR no overlap
-        if not result or result[-1][1] < interval[0]:
+    # Step 4: Check remaining intervals
+    for i in range(1, len(intervals)):
 
-            result.append(interval)
+        # If overlapping
+        if intervals[i][0] < end:
+
+            # Remove current interval
+            count += 1
 
         else:
-            # Merge overlapping intervals
-            result[-1][1] = max(result[-1][1], interval[1])
+            # Keep current interval
+            end = intervals[i][1]
 
-    return result
+    return count
 
 
 # Main program
-intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
+intervals = [[1, 2], [2, 3], [3, 4], [1, 3]]
 
-answer = merge(intervals)
+answer = eraseOverlapIntervals(intervals)
 
 print("Original intervals:", intervals)
-print("Merged intervals:", answer)
+print("Minimum intervals to remove:", answer)
