@@ -1,4 +1,4 @@
-
+# right shift of an array by K positions
 from typing import List
 
 

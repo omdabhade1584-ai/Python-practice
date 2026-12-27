@@ -1,3 +1,4 @@
+# delete element at given index
 
 from typing import List
 

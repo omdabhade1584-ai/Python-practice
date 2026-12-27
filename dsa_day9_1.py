@@ -33,3 +33,4 @@ answer = eraseOverlapIntervals(intervals)
 
 print("Original intervals:", intervals)
 print("Minimum intervals to remove:", answer)
+

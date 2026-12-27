@@ -1,6 +1,5 @@
 # Count Digits Appearing at Least K Times
 
-
 def countFreq(n: int, k: int) -> list[int]:
 
     if k <= 0:
